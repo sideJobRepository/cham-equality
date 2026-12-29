@@ -225,6 +225,39 @@ export async function bulkCreateAdminShelters(file: File): Promise<number[]> {
   return data.data
 }
 
+// ===== 사진 등록 대피소(관리자) =====
+// 승인되어 앱에 보이는 사진만 센다. 검토 대기 중인 사진은 앱 제보 검토에서 본다.
+
+export type ShelterPhotoSummary = {
+  shelterId: number
+  name: string | null
+  shelterType: ShelterType | null
+  address: string | null
+  photoCount: number
+  lastPhotoDate: string | null
+}
+
+export async function fetchSheltersWithPhotos(
+  keyword: string,
+  page: number,
+  size: number,
+): Promise<PageResponse<ShelterPhotoSummary>> {
+  const params: Record<string, string | number> = { page, size }
+  if (keyword.trim()) params.keyword = keyword.trim()
+  const { data } = await http.get<ApiResponse<PageResponse<ShelterPhotoSummary>>>(
+    '/admin/shelters/with-photos',
+    { params },
+  )
+  return data.data
+}
+
+export async function fetchShelterPhotos(shelterId: number): Promise<ShelterReportImageView[]> {
+  const { data } = await http.get<ApiResponse<ShelterReportImageView[]>>(
+    `/admin/shelters/${shelterId}/photos`,
+  )
+  return data.data
+}
+
 // ===== 회원(관리자) =====
 // 회원 조회 + 회원 지정 앱 푸시. 푸시는 그 회원으로 앱에 로그인해 알림을 등록한 기기에만 간다.
 

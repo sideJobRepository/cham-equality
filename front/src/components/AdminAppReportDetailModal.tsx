@@ -11,6 +11,7 @@ import { useAdminRequest } from '@/hooks/useAdminRequest'
 import { useFeedback } from '@/hooks/useFeedback'
 import { usePagedList } from '@/hooks/usePagedList'
 import { saveBlob, triggerDownload } from '@/lib/file'
+import { SHELTER_IMAGE_CATEGORY_LABEL } from '@/lib/shelterImageCategory'
 import './AdminReportDetailModal.css'
 
 type Props = {
@@ -24,18 +25,6 @@ type Props = {
   onNext?: () => void
   /** 페이지가 이웃 건·다음 대기 건을 찾는 중. 처리·이동 버튼을 잠근다. */
   navigating?: boolean
-}
-
-const CATEGORY_LABEL: Record<string, string> = {
-  EXTERIOR: '외관',
-  INTERIOR: '내부',
-  ENTRANCE: '출입구',
-  RAMP: '경사로',
-  ELEVATOR: '엘리베이터',
-  TOILET: '장애인화장실',
-  BRAILLE: '점자블록',
-  SIGNAGE: '안내문',
-  ETC: '기타',
 }
 
 function yn(value: boolean | null): string {
@@ -226,7 +215,7 @@ export default function AdminAppReportDetailModal({
                         </a>
                         <figcaption>
                           {image.category && (
-                            <span className="cat-tag">{CATEGORY_LABEL[image.category] ?? image.category}</span>
+                            <span className="cat-tag">{SHELTER_IMAGE_CATEGORY_LABEL[image.category] ?? image.category}</span>
                           )}
                           {image.description && <span className="desc">{image.description}</span>}
                           <button

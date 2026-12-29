@@ -7,9 +7,9 @@ type Props = {
   onChange: (nextPage: number) => void
 }
 
-/** 관리자 목록 공통 페이지 이동(««, «, 현재/전체, », »»). 한 페이지뿐이면 그리지 않는다. */
+/** 관리자 목록 공통 페이지 이동(««, «, 현재/전체, », »»). 한 페이지뿐이어도 1 / 1로 보여준다. */
 export default function Pagination({ page, totalPages, onChange }: Props) {
-  if (totalPages <= 1) return null
+  if (totalPages < 1) return null
 
   const lastPage = totalPages - 1
   const isFirst = page <= 0

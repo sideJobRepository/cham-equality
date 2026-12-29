@@ -25,6 +25,7 @@ const MENU: MenuItem[] = [
   { to: '/admin/members', label: '회원' },
   { to: '/admin/stats', label: '이용자 통계' },
   { to: '/admin/shelters', label: '대피소 편집' },
+  { to: '/admin/shelter-photos', label: '사진 등록 대피소' },
   { to: '/admin/contents', label: '컨텐츠 관리' },
   { to: '/admin/manuals', label: '매뉴얼 관리' },
   { to: '/admin/app-bundles', label: '앱 업데이트' },

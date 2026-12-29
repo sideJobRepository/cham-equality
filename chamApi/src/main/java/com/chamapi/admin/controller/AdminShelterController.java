@@ -3,10 +3,13 @@ package com.chamapi.admin.controller;
 import com.chamapi.admin.dto.request.AdminShelterBulkCreateItem;
 import com.chamapi.admin.dto.request.AdminShelterCreateRequest;
 import com.chamapi.admin.dto.request.AdminShelterUpdateRequest;
+import com.chamapi.admin.service.AdminShelterPhotoService;
 import com.chamapi.admin.service.AdminShelterService;
 import com.chamapi.common.dto.ApiResponse;
 import com.chamapi.common.dto.PageResponse;
 import com.chamapi.shelter.dto.response.ShelterListResponse;
+import com.chamapi.shelter.dto.response.ShelterPhotoResponse;
+import com.chamapi.shelter.dto.response.ShelterPhotoSummaryResponse;
 import com.chamapi.shelter.enums.ShelterSearchFilter;
 import com.chamapi.shelter.service.ShelterService;
 import com.chamapi.util.ExcelMapper;
@@ -30,6 +33,7 @@ import java.util.List;
 public class AdminShelterController {
 
     private final AdminShelterService adminShelterService;
+    private final AdminShelterPhotoService adminShelterPhotoService;
     private final ShelterService shelterService;
 
     @GetMapping
@@ -39,6 +43,20 @@ public class AdminShelterController {
             @PageableDefault(size = 20, sort = "id", direction = Sort.Direction.ASC) Pageable pageable
     ) {
         return new ApiResponse<>(200, true, shelterService.findShelters(keyword, filter, pageable));
+    }
+
+    /** 승인된 사진이 있는 대피소 목록. 사진이 최근에 올라온 순. */
+    @GetMapping("/with-photos")
+    public ApiResponse<PageResponse<ShelterPhotoSummaryResponse>> getSheltersWithPhotos(
+            @RequestParam(required = false) String keyword,
+            @PageableDefault(size = 20) Pageable pageable
+    ) {
+        return new ApiResponse<>(200, true, adminShelterPhotoService.findSheltersWithPhotos(keyword, pageable));
+    }
+
+    @GetMapping("/{id}/photos")
+    public ApiResponse<List<ShelterPhotoResponse>> getShelterPhotos(@PathVariable Long id) {
+        return new ApiResponse<>(200, true, adminShelterPhotoService.findPhotos(id));
     }
 
     @PostMapping

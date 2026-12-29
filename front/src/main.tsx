@@ -10,6 +10,7 @@ import AdminAppReportsPage from '@/pages/AdminAppReportsPage'
 import AdminFeedbacksPage from '@/pages/AdminFeedbacksPage'
 import AdminMembersPage from '@/pages/AdminMembersPage'
 import AdminStatsPage from '@/pages/AdminStatsPage'
+import AdminShelterPhotosPage from '@/pages/AdminShelterPhotosPage'
 import AdminSheltersPage from '@/pages/AdminSheltersPage'
 import AdminContentsPage from '@/pages/AdminContentsPage'
 import AdminManualsPage from '@/pages/AdminManualsPage'
@@ -29,6 +30,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/admin/members" element={<AdminMembersPage />} />
           <Route path="/admin/stats" element={<AdminStatsPage />} />
           <Route path="/admin/shelters" element={<AdminSheltersPage />} />
+          <Route path="/admin/shelter-photos" element={<AdminShelterPhotosPage />} />
           <Route path="/admin/contents" element={<AdminContentsPage />} />
           <Route path="/admin/manuals" element={<AdminManualsPage />} />
           <Route path="/admin/app-bundles" element={<AdminAppBundlesPage />} />
