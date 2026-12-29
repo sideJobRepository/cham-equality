@@ -104,7 +104,7 @@ export default function AdminStatsPage() {
             </div>
             <div className="stats-grid">
               <DailyColumnChart
-                title="새 기기"
+                title="다운로드 수"
                 unit="대"
                 points={data.daily.map((day) => ({ date: day.date, count: day.newDevices }))}
               />
