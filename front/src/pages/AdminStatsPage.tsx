@@ -83,7 +83,7 @@ export default function AdminStatsPage() {
             <StatTile label="오늘 접속" value={data.activeToday} unit="대" />
             <StatTile label="최근 7일 접속" value={data.active7Days} unit="대" />
             <StatTile label="최근 30일 접속" value={data.active30Days} unit="대" />
-            <StatTile label="기기(중복 제외)" value={data.totalDevices} unit="대" />
+            <StatTile label="등록된 기기" value={data.totalDevices} unit="대" />
             <StatTile label="회원" value={data.totalMembers} unit="명" />
           </div>
 

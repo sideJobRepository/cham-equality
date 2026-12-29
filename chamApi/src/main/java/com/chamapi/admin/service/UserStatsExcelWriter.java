@@ -42,7 +42,7 @@ final class UserStatsExcelWriter {
             addRow(summary, "오늘 접속 기기", stats.activeToday());
             addRow(summary, "최근 7일 접속 기기", stats.active7Days());
             addRow(summary, "최근 30일 접속 기기", stats.active30Days());
-            addRow(summary, "등록된 기기(중복 제외)", stats.totalDevices());
+            addRow(summary, "등록된 기기", stats.totalDevices());
             addRow(summary, "회원", stats.totalMembers());
 
             Sheet daily = createSheet(workbook, headerStyle, "일별 추이", "날짜", "다운로드 수", "새 회원");
