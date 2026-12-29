@@ -24,6 +24,7 @@ const MENU: MenuItem[] = [
   { to: '/admin/app-reports', label: '앱 제보 검토', countKey: 'appReports' },
   { to: '/admin/feedbacks', label: '앱 피드백', countKey: 'feedbacks' },
   { to: '/admin/members', label: '회원' },
+  { to: '/admin/stats', label: '이용자 통계' },
   { to: '/admin/shelters', label: '대피소 편집' },
   { to: '/admin/contents', label: '컨텐츠 관리' },
   { to: '/admin/manuals', label: '매뉴얼 관리' },

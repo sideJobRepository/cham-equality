@@ -360,6 +360,30 @@ export async function setAppBundleEnabled(uuid: string, enabled: boolean): Promi
   return data.data
 }
 
+// ===== 이용자 통계 =====
+
+/** key는 서버 enum 이름(ANDROID, KO …) */
+export type LabelCount = { key: string; count: number }
+
+/** 기기 수는 푸시 토큰 기준이다(스토어 누적 다운로드 수가 아님). */
+export type UserStats = {
+  totalDevices: number
+  activeToday: number
+  active7Days: number
+  active30Days: number
+  totalMembers: number
+  platforms: LabelCount[]
+  languages: LabelCount[]
+  /** 오래된 날부터 오늘까지, 빈 날도 0으로 들어 있다. date는 YYYY-MM-DD */
+  daily: { date: string; newDevices: number; newMembers: number }[]
+}
+
+/** days는 일별 추이 기간(오늘 포함). 서버가 1~365로 자른다. */
+export async function fetchUserStats(days: number): Promise<UserStats> {
+  const { data } = await http.get<ApiResponse<UserStats>>('/admin/stats/users', { params: { days } })
+  return data.data
+}
+
 // ===== 유지보수 =====
 
 /** 장소 경계 채우기 한 번의 결과. remaining이 0이 될 때까지 다시 부른다. */

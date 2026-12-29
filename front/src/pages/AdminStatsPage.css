@@ -1,0 +1,279 @@
+/* AdminStatsPage — 헤더·기간 버튼은 AdminReportsPage.css를 함께 쓴다. 그래프는 한 계열이라 ink 한 색만 쓴다. */
+.stats-refresh {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  background: var(--ab-canvas);
+  border: 1px solid var(--ab-ink);
+  color: var(--ab-ink);
+  border-radius: var(--ab-radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.29;
+}
+
+.stats-refresh:hover:not(:disabled) {
+  background: var(--ab-surface-soft);
+}
+
+.stats-refresh:disabled {
+  border-color: var(--ab-hairline);
+  color: var(--ab-muted-soft);
+  cursor: default;
+}
+
+.stats-error {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: var(--ab-error-soft);
+  color: var(--ab-error);
+  border-radius: var(--ab-radius-sm);
+  font-size: 14px;
+}
+
+.stats-body {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  transition: opacity 0.12s ease;
+}
+
+.stats-body[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+.stats-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.stats-tile,
+.stats-card {
+  min-width: 0;
+  padding: 24px;
+  background: var(--ab-canvas);
+  border: 1px solid var(--ab-hairline-soft);
+  border-radius: var(--ab-radius-md);
+}
+
+.stats-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stats-tile-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ab-body);
+}
+
+.stats-tile-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ab-ink);
+}
+
+.stats-tile-unit {
+  margin-left: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ab-muted);
+}
+
+.stats-section-title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ab-ink);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.stats-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ab-ink);
+}
+
+.stats-empty,
+.daily-chart-readout {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--ab-muted);
+}
+
+.daily-chart-readout strong {
+  color: var(--ab-ink);
+}
+
+/* 왼쪽 눈금 / 막대, 아래 날짜 */
+.daily-chart {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 8px;
+  font-size: 12px;
+  color: var(--ab-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-chart-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  line-height: 1;
+}
+
+.daily-chart-plot {
+  display: flex;
+  height: 160px;
+  min-width: 0;
+  border-top: 1px solid var(--ab-hairline-soft);
+  border-bottom: 1px solid var(--ab-border-strong);
+}
+
+/* 칸 전체가 마우스 영역이라 값이 0인 날도 올려 볼 수 있다. */
+.daily-chart-slot {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 1px;
+}
+
+.daily-chart-slot.hovered {
+  background: var(--ab-surface-strong);
+}
+
+.daily-chart-slot span {
+  width: 100%;
+  max-width: 24px;
+  min-height: 2px;
+  background: var(--ab-ink);
+  border-radius: 4px 4px 0 0;
+}
+
+.daily-chart-dates {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+}
+
+.daily-chart-table {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ab-body);
+}
+
+.daily-chart-table summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.daily-chart-table > div {
+  max-height: 240px;
+  margin-top: 8px;
+  overflow-y: auto;
+}
+
+.daily-chart-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-chart-table th,
+.daily-chart-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--ab-hairline-soft);
+  text-align: left;
+}
+
+.daily-chart-table th:last-child,
+.daily-chart-table td:last-child {
+  text-align: right;
+}
+
+.stats-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--ab-body);
+}
+
+.stats-breakdown li {
+  display: grid;
+  grid-template-columns: 72px 1fr 100px;
+  align-items: center;
+  gap: 12px;
+}
+
+.stats-breakdown-track > span {
+  display: block;
+  height: 12px;
+  min-width: 2px;
+  background: var(--ab-ink);
+  border-radius: 0 4px 4px 0;
+}
+
+.stats-breakdown-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-notes {
+  padding: 20px 24px;
+  background: var(--ab-surface-soft);
+  border-radius: var(--ab-radius-md);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ab-body);
+}
+
+.stats-notes h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ab-ink);
+}
+
+.stats-notes ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.stats-notes a {
+  color: var(--ab-ink);
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .stats-tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-tile,
+  .stats-card {
+    padding: 16px;
+  }
+
+  .stats-tile-value {
+    font-size: 26px;
+  }
+}

@@ -71,6 +71,7 @@ src/
 | `/admin/app-reports`   | `AdminAppReportsPage`  |
 | `/admin/feedbacks`     | `AdminFeedbacksPage`   |
 | `/admin/members`       | `AdminMembersPage`     |
+| `/admin/stats`         | `AdminStatsPage` (앱 이용자 통계 — 푸시 토큰 기준 기기 수, 스토어 다운로드 수 아님) |
 | `/admin/shelters`      | `AdminSheltersPage`    |
 | `/admin/contents`      | `AdminContentsPage`    |
 | `/admin/manuals`       | `AdminManualsPage`     |
@@ -95,7 +96,7 @@ The backend has no session/JWT in the browser; admin calls are authenticated by 
 
 Keep all HTTP calls inside `src/api/*.ts`. Pages should not import `axios` or call `http` directly — they call the typed wrappers. Response types mirror the backend DTO records (read them in `chamApi` before adding a wrapper).
 
-- `adminApi.ts`: `adminLogin`; web reports `fetchReports` / `fetchReportDetail` / `approveReport` / `rejectReport` / `requestReInvestigation`; app reports `fetchAppReports` / `fetchAppReportDetail` / `approveAppReport` / `rejectAppReport`; feedbacks `fetchFeedbacks` / `fetchFeedbackDetail` / `updateFeedback`; shelters `fetchAdminShelters` / `updateAdminShelter` / `createAdminShelter` / `bulkCreateAdminShelters`; members `fetchMembers` / `sendMemberPush`; OTA `fetchAppBundles` / `promoteAppBundles` / `setAppBundleEnabled`; maintenance `fillPlaceBoundaries` / `sendTestPush`; files `getDownloadUrl` / `downloadFilesAsZip`.
+- `adminApi.ts`: `adminLogin`; web reports `fetchReports` / `fetchReportDetail` / `approveReport` / `rejectReport` / `requestReInvestigation`; app reports `fetchAppReports` / `fetchAppReportDetail` / `approveAppReport` / `rejectAppReport`; feedbacks `fetchFeedbacks` / `fetchFeedbackDetail` / `updateFeedback`; shelters `fetchAdminShelters` / `updateAdminShelter` / `createAdminShelter` / `bulkCreateAdminShelters`; members `fetchMembers` / `sendMemberPush`; stats `fetchUserStats`; OTA `fetchAppBundles` / `promoteAppBundles` / `setAppBundleEnabled`; maintenance `fillPlaceBoundaries` / `sendTestPush`; files `getDownloadUrl` / `downloadFilesAsZip`.
 - `contentApi.ts`: `fetchContents` / `createContent` / `updateContent` / `deleteContent` / `uploadContentImage`. `updateContent` is **full replacement**, not PATCH — pass every field, including ones the caller doesn't edit (e.g. preserve `additionalInfo`), or they get nulled out. The wrapper maps server `contentType`/`displayStartDate/EndDate` (`LocalDateTime`) to `type` + `YYYY-MM-DD`.
 
 - `manualApi.ts`: `fetchManuals` / `fetchManualDetail` / `createManual` / `updateManual` / `deleteManual`.

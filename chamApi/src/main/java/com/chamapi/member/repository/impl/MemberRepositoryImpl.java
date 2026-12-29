@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static com.chamapi.member.entity.QMember.member;
@@ -34,6 +35,15 @@ public class MemberRepositoryImpl implements MemberQueryRepository {
                 .where(condition)
                 .fetchOne();
         return new PageImpl<>(content, pageable, total == null ? 0 : total);
+    }
+
+    @Override
+    public List<LocalDateTime> findCreateDatesSince(LocalDateTime since) {
+        return queryFactory
+                .select(member.createDate)
+                .from(member)
+                .where(member.createDate.goe(since))
+                .fetch();
     }
 
     private BooleanExpression keywordMatches(String keyword) {
