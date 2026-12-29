@@ -71,8 +71,7 @@ src/
 | `/admin/feedbacks`     | `AdminFeedbacksPage`   |
 | `/admin/members`       | `AdminMembersPage`     |
 | `/admin/stats`         | `AdminStatsPage` (앱 이용자 통계 — 푸시 토큰 기준 기기 수, 스토어 다운로드 수 아님) |
-| `/admin/shelters`      | `AdminSheltersPage`    |
-| `/admin/shelter-photos` | `AdminShelterPhotosPage` (승인된 사진이 있는 대피소 명단 + 사진 보기) |
+| `/admin/shelters`      | `AdminSheltersPage` (`?filter=WITH_PHOTOS` = 승인된 사진이 있는 대피소만) |
 | `/admin/contents`      | `AdminContentsPage`    |
 | `/admin/manuals`       | `AdminManualsPage`     |
 | `/admin/app-bundles`   | `AdminAppBundlesPage` (OTA bundles: promote, enable/disable) |

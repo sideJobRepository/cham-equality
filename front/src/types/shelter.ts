@@ -37,6 +37,8 @@ export type Shelter = {
   etcFacilities: string | null
   surveyStatus: ShelterSurveyStatus | null
   pendingReportCount: number
+  /** 승인되어 앱에 보이는 사진 수 */
+  photoCount: number
 }
 
 export type PageResponse<T> = {

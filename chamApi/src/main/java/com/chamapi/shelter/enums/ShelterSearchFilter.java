@@ -16,5 +16,8 @@ public enum ShelterSearchFilter {
     SUBMITTED,
 
     /** surveyStatus = NOT_INVESTIGATED 이고 PENDING 신고가 없음. */
-    NOT_SUBMITTED
+    NOT_SUBMITTED,
+
+    /** 조사 상태와 무관하게, 승인된 사진이 1장 이상. */
+    WITH_PHOTOS
 }

@@ -1,25 +1,22 @@
 import { useCallback, useEffect, useState } from 'react'
-import {
-  downloadFilesAsZip,
-  fetchShelterPhotos,
-  type ShelterPhotoSummary,
-} from '@/api/adminApi'
+import { downloadFilesAsZip, fetchShelterPhotos } from '@/api/adminApi'
 import { useAdminRequest } from '@/hooks/useAdminRequest'
 import { useFeedback } from '@/hooks/useFeedback'
 import { usePagedList } from '@/hooks/usePagedList'
 import { saveBlob } from '@/lib/file'
 import { SHELTER_IMAGE_CATEGORY_LABEL } from '@/lib/shelterImageCategory'
+import type { Shelter } from '@/types/shelter'
 import './AdminReportDetailModal.css'
 
 type Props = {
-  shelter: ShelterPhotoSummary
+  shelter: Shelter
   onClose: () => void
 }
 
 export default function AdminShelterPhotosModal({ shelter, onClose }: Props) {
   const { run } = useAdminRequest()
   const { toast } = useFeedback()
-  const { shelterId } = shelter
+  const shelterId = shelter.id
   const fetchPhotos = useCallback(() => fetchShelterPhotos(shelterId), [shelterId])
   const { data: photos, loading, error } = usePagedList(fetchPhotos, '사진을 불러오지 못했습니다')
   const [zipping, setZipping] = useState(false)
@@ -54,7 +51,7 @@ export default function AdminShelterPhotosModal({ shelter, onClose }: Props) {
       <div className="detail-modal" onClick={(clickEvent) => clickEvent.stopPropagation()}>
         <header className="detail-header">
           <div className="detail-title">
-            <h2>{shelter.name ?? '이름 없는 대피소'}</h2>
+            <h2>{shelter.name || '이름 없는 대피소'}</h2>
             <p className="detail-sub">
               대피소 #{shelterId}
               {shelter.address && ` · ${shelter.address}`}

@@ -9,7 +9,6 @@ import com.chamapi.common.dto.ApiResponse;
 import com.chamapi.common.dto.PageResponse;
 import com.chamapi.shelter.dto.response.ShelterListResponse;
 import com.chamapi.shelter.dto.response.ShelterPhotoResponse;
-import com.chamapi.shelter.dto.response.ShelterPhotoSummaryResponse;
 import com.chamapi.shelter.enums.ShelterSearchFilter;
 import com.chamapi.shelter.service.ShelterService;
 import com.chamapi.util.ExcelMapper;
@@ -45,15 +44,7 @@ public class AdminShelterController {
         return new ApiResponse<>(200, true, shelterService.findShelters(keyword, filter, pageable));
     }
 
-    /** 승인된 사진이 있는 대피소 목록. 사진이 최근에 올라온 순. */
-    @GetMapping("/with-photos")
-    public ApiResponse<PageResponse<ShelterPhotoSummaryResponse>> getSheltersWithPhotos(
-            @RequestParam(required = false) String keyword,
-            @PageableDefault(size = 20) Pageable pageable
-    ) {
-        return new ApiResponse<>(200, true, adminShelterPhotoService.findSheltersWithPhotos(keyword, pageable));
-    }
-
+    /** 대피소의 승인된 사진. */
     @GetMapping("/{id}/photos")
     public ApiResponse<List<ShelterPhotoResponse>> getShelterPhotos(@PathVariable Long id) {
         return new ApiResponse<>(200, true, adminShelterPhotoService.findPhotos(id));

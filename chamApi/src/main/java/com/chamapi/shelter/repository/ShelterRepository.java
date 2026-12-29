@@ -56,6 +56,12 @@ public interface ShelterRepository extends JpaRepository<Shelter, Long>, Shelter
                     "                   AND r.requestStatus = com.chamapi.shelter.enums.ShelterInfoReportStatus.PENDING)")
     Page<Shelter> searchNotSubmitted(@Param("keyword") String keyword, Pageable pageable);
 
+    @Query(value = "SELECT s FROM Shelter s LEFT JOIN FETCH s.place WHERE " + KEYWORD_PREDICATE +
+            " AND EXISTS (SELECT i FROM ShelterImage i WHERE i.shelterId = s.id AND i.approved = true)",
+            countQuery = "SELECT COUNT(s) FROM Shelter s WHERE " + KEYWORD_PREDICATE +
+                    " AND EXISTS (SELECT i FROM ShelterImage i WHERE i.shelterId = s.id AND i.approved = true)")
+    Page<Shelter> searchWithPhotos(@Param("keyword") String keyword, Pageable pageable);
+
 
     @Query("SELECT s FROM Shelter s LEFT JOIN FETCH s.place p LEFT JOIN FETCH p.region r")
     List<Shelter> findAllWithPlaceAndRegion();

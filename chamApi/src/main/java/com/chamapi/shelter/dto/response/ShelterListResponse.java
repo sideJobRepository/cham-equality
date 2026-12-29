@@ -31,9 +31,11 @@ public record ShelterListResponse(
         Boolean brailleBlock,
         String etcFacilities,
         ShelterSurveyStatus surveyStatus,
-        Integer pendingReportCount
+        Integer pendingReportCount,
+        /** 승인되어 앱에 보이는 사진 수 */
+        Integer photoCount
 ) {
-    public static ShelterListResponse from(Shelter s, Integer pendingReportCount) {
+    public static ShelterListResponse from(Shelter s, Integer pendingReportCount, Integer photoCount) {
         Place p = s.getPlace();
         ShelterAccessibility a = s.getAccessibility();
         return new ShelterListResponse(
@@ -57,7 +59,8 @@ public record ShelterListResponse(
                 mapOrNull(a, ShelterAccessibility::getBrailleBlock),
                 mapOrNull(a, ShelterAccessibility::getEtcFacilities),
                 s.getSurveyStatus(),
-                pendingReportCount
+                pendingReportCount,
+                photoCount
         );
     }
 }

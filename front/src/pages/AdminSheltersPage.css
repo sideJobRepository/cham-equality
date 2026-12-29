@@ -209,6 +209,7 @@
 
 /* button-secondary (small) */
 .admin-shelters-page .edit-btn {
+  white-space: nowrap;
   padding: 7px 14px;
   background: var(--ab-canvas);
   color: var(--ab-ink);

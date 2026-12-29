@@ -160,13 +160,18 @@ export async function downloadFilesAsZip(ids: number[], name: string): Promise<B
   return data
 }
 
+/** WITH_PHOTOS: 승인된 사진이 있는 대피소만 */
+export type AdminShelterFilter = 'ALL' | 'WITH_PHOTOS'
+
 export async function fetchAdminShelters(
   page: number,
   size: number,
-  keyword?: string,
+  keyword: string,
+  filter: AdminShelterFilter,
 ): Promise<PageResponse<Shelter>> {
   const params: Record<string, string | number> = { page, size }
-  if (keyword && keyword.trim()) params.keyword = keyword.trim()
+  if (filter !== 'ALL') params.filter = filter
+  if (keyword.trim()) params.keyword = keyword.trim()
   const { data } = await http.get<ApiResponse<PageResponse<Shelter>>>('/admin/shelters', { params })
   return data.data
 }
@@ -225,32 +230,7 @@ export async function bulkCreateAdminShelters(file: File): Promise<number[]> {
   return data.data
 }
 
-// ===== 사진 등록 대피소(관리자) =====
-// 승인되어 앱에 보이는 사진만 센다. 검토 대기 중인 사진은 앱 제보 검토에서 본다.
-
-export type ShelterPhotoSummary = {
-  shelterId: number
-  name: string | null
-  shelterType: ShelterType | null
-  address: string | null
-  photoCount: number
-  lastPhotoDate: string | null
-}
-
-export async function fetchSheltersWithPhotos(
-  keyword: string,
-  page: number,
-  size: number,
-): Promise<PageResponse<ShelterPhotoSummary>> {
-  const params: Record<string, string | number> = { page, size }
-  if (keyword.trim()) params.keyword = keyword.trim()
-  const { data } = await http.get<ApiResponse<PageResponse<ShelterPhotoSummary>>>(
-    '/admin/shelters/with-photos',
-    { params },
-  )
-  return data.data
-}
-
+/** 대피소의 승인된 사진(앱에 보이는 것). 검토 대기 사진은 앱 제보 검토에서 본다. */
 export async function fetchShelterPhotos(shelterId: number): Promise<ShelterReportImageView[]> {
   const { data } = await http.get<ApiResponse<ShelterReportImageView[]>>(
     `/admin/shelters/${shelterId}/photos`,
