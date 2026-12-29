@@ -59,7 +59,6 @@ Web routes are all under the Vite base path `/research/`:
 |-----------------------------------|-----------------------|
 | `/research/shelters`              | ShelterListPage *(legacy citizen survey, under `front/src/pages/temp/`)* |
 | `/research/admin/login`           | AdminLoginPage        |
-| `/research/admin/reports`         | AdminReportsPage      |
 | `/research/admin/shelters`        | AdminSheltersPage     |
 | `/research/admin/contents`        | AdminContentsPage     |
 

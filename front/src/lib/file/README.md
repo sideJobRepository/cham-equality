@@ -247,7 +247,7 @@ triggerDownload(url, fileName)
 
 ### 서버 ZIP 다운로드
 
-`adminApi.downloadFilesAsZip(ids, name)`은 **서버가 미리 묶어서** `responseType: 'blob'`로 ZIP 바이너리를 돌려줍니다. 받은 Blob을 `saveBlob(blob, name)`으로 저장하면 끝입니다. `AdminReportDetailModal`의 "전체 다운로드" 버튼이 이 경로를 씁니다. 클라이언트에서 jszip으로 압축하는 변형은 사용처가 없어서 제거했고, 관련 `jszip` 의존성도 `package.json`에서 뺐습니다.
+`adminApi.downloadFilesAsZip(ids, name)`은 **서버가 미리 묶어서** `responseType: 'blob'`로 ZIP 바이너리를 돌려줍니다. 받은 Blob을 `saveBlob(blob, name)`으로 저장하면 끝입니다. `AdminAppReportDetailModal`의 "전체 다운로드" 버튼이 이 경로를 씁니다. 클라이언트에서 jszip으로 압축하는 변형은 사용처가 없어서 제거했고, 관련 `jszip` 의존성도 `package.json`에서 뺐습니다.
 
 ---
 

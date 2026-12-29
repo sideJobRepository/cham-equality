@@ -22,22 +22,6 @@ export async function adminLogin(password: string): Promise<boolean> {
 
 export type ShelterReportStatus = 'PENDING' | 'APPROVED' | 'REJECTED'
 
-export type ShelterReport = {
-  id: number
-  shelterId: number
-  shelterName: string | null
-  signageLanguage: string | null
-  accessibleToilet: boolean | null
-  ramp: boolean | null
-  elevator: boolean | null
-  brailleBlock: boolean | null
-  etcFacilities: string | null
-  reporter: string | null
-  requestNote: string | null
-  requestStatus: ShelterReportStatus
-  createDate: string
-}
-
 export type ShelterReportImageView = {
   fileId: number
   category: string | null
@@ -46,47 +30,7 @@ export type ShelterReportImageView = {
   fileName: string
 }
 
-export type ShelterReportDetail = ShelterReport & {
-  shelterName: string | null
-  shelterAddress: string | null
-  shelterSurveyStatus: ShelterSurveyStatus | null
-  images: ShelterReportImageView[]
-}
-
-export type AdminReportFilter = ShelterReportStatus | 'RE_INVESTIGATION'
-
-export async function fetchReports(
-  filter: AdminReportFilter | 'ALL',
-  page: number,
-  size: number,
-): Promise<PageResponse<ShelterReport>> {
-  const params: Record<string, string | number> = { page, size }
-  if (filter !== 'ALL') params.filter = filter
-  const { data } = await http.get<ApiResponse<PageResponse<ShelterReport>>>('/admin/reports', {
-    params,
-  })
-  return data.data
-}
-
-export async function fetchReportDetail(id: number): Promise<ShelterReportDetail> {
-  const { data } = await http.get<ApiResponse<ShelterReportDetail>>(`/admin/reports/${id}`)
-  return data.data
-}
-
-export async function approveReport(id: number): Promise<void> {
-  await http.post(`/admin/reports/${id}/approve`)
-}
-
-export async function rejectReport(id: number): Promise<void> {
-  await http.post(`/admin/reports/${id}/reject`)
-}
-
-export async function requestReInvestigation(id: number): Promise<void> {
-  await http.post(`/admin/reports/${id}/re-investigate`)
-}
-
 // ===== 앱 제보(관리자) =====
-// 웹 제보와 거의 동일하나 조사자(reporter)·조사메모(requestNote)가 없고 재조사(RE_INVESTIGATION)가 없다.
 
 export type ShelterAppReport = {
   id: number
@@ -384,6 +328,15 @@ export async function fetchUserStats(days: number): Promise<UserStats> {
   return data.data
 }
 
+/** 화면과 같은 숫자를 서버가 엑셀(xlsx)로 만들어 준다. */
+export async function downloadUserStatsExcel(days: number): Promise<Blob> {
+  const { data } = await http.get<Blob>('/admin/stats/users/excel', {
+    params: { days },
+    responseType: 'blob',
+  })
+  return data
+}
+
 // ===== 유지보수 =====
 
 /** 장소 경계 채우기 한 번의 결과. remaining이 0이 될 때까지 다시 부른다. */
@@ -407,9 +360,4 @@ export async function fillPlaceBoundaries(limit: number): Promise<PlaceBoundaryF
     { params: { limit } },
   )
   return data.data
-}
-
-/** 최신 재난문자 1건을 지정한 푸시 토큰 하나에만 보낸다(실기기 수신 확인용). */
-export async function sendTestPush(token: string): Promise<void> {
-  await http.post('/admin/push/test', { token })
 }

@@ -1,8 +1,11 @@
-import { useCallback } from 'react'
-import { fetchUserStats, type LabelCount } from '@/api/adminApi'
+import { useCallback, useState } from 'react'
+import { downloadUserStatsExcel, fetchUserStats, type LabelCount } from '@/api/adminApi'
 import DailyColumnChart from '@/components/DailyColumnChart'
+import { useAdminRequest } from '@/hooks/useAdminRequest'
+import { useFeedback } from '@/hooks/useFeedback'
 import { useUrlFilter } from '@/hooks/useListQuery'
 import { usePagedList } from '@/hooks/usePagedList'
+import { saveBlob } from '@/lib/file/download'
 import './AdminReportsPage.css'
 import './AdminStatsPage.css'
 
@@ -23,12 +26,27 @@ const LANGUAGE_LABEL: Record<string, string> = {
 
 /**
  * 앱 이용자 통계. 기기 수는 앱이 켜질 때 서버에 등록하는 푸시 토큰 기준이다.
- * 스토어의 누적 다운로드 수는 여기서 알 수 없어 화면에 그 차이를 적어 둔다.
+ * 스토어의 누적 다운로드 수와는 다르다(앱을 지운 기기는 알림 발송 때 정리되고, 재설치하면 새 기기로 센다).
  */
 export default function AdminStatsPage() {
   const { filter: period, setFilter: setPeriod } = useUrlFilter(PERIODS, '30')
   const fetchStats = useCallback(() => fetchUserStats(Number(period)), [period])
   const { data, loading, error, reload } = usePagedList(fetchStats, '통계를 불러오지 못했습니다')
+  const { run } = useAdminRequest()
+  const { toast } = useFeedback()
+  const [downloading, setDownloading] = useState(false)
+
+  const handleDownload = async () => {
+    setDownloading(true)
+    const result = await run(downloadUserStatsExcel(Number(period)), '엑셀을 내려받지 못했습니다')
+    setDownloading(false)
+    if (!result.ok) {
+      if (result.message) toast(result.message, 'error')
+      return
+    }
+    // 서버가 채운 마지막 날짜(오늘, 한국 시간)를 파일 이름에 쓴다.
+    saveBlob(result.data, `이용자통계_최근${period}일_${data?.daily.at(-1)?.date ?? ''}.xlsx`)
+  }
 
   return (
     <div className="admin-reports-page admin-stats-page">
@@ -37,9 +55,19 @@ export default function AdminStatsPage() {
           <h1>이용자 통계</h1>
           <p className="subtitle">앱을 설치하고 사용하는 기기와 회원 수를 봅니다</p>
         </div>
-        <button type="button" className="stats-refresh" onClick={reload} disabled={loading}>
-          {loading ? '불러오는 중…' : '새로고침'}
-        </button>
+        <div className="stats-actions">
+          <button
+            type="button"
+            className="stats-refresh"
+            onClick={handleDownload}
+            disabled={downloading || !data}
+          >
+            {downloading ? '내려받는 중…' : '엑셀 다운로드'}
+          </button>
+          <button type="button" className="stats-refresh" onClick={reload} disabled={loading}>
+            {loading ? '불러오는 중…' : '새로고침'}
+          </button>
+        </div>
       </header>
 
       {error && (
@@ -55,7 +83,7 @@ export default function AdminStatsPage() {
             <StatTile label="오늘 접속" value={data.activeToday} unit="대" />
             <StatTile label="최근 7일 접속" value={data.active7Days} unit="대" />
             <StatTile label="최근 30일 접속" value={data.active30Days} unit="대" />
-            <StatTile label="등록된 기기" value={data.totalDevices} unit="대" />
+            <StatTile label="기기(중복 제외)" value={data.totalDevices} unit="대" />
             <StatTile label="회원" value={data.totalMembers} unit="명" />
           </div>
 
@@ -94,29 +122,6 @@ export default function AdminStatsPage() {
               <Breakdown title="플랫폼" items={data.platforms} labels={PLATFORM_LABEL} />
               <Breakdown title="앱 언어" items={data.languages} labels={LANGUAGE_LABEL} />
             </div>
-          </section>
-
-          <section className="stats-notes">
-            <h2>숫자 읽는 법</h2>
-            <ul>
-              <li>접속은 앱을 새로 켠 기기 수입니다. 로그인하지 않은 기기도 포함하고, 같은 기기는 한 번만 셉니다.</li>
-              <li>
-                등록된 기기는 스토어의 누적 다운로드 수가 아닙니다. 앱을 지운 기기는 알림 발송 때 정리되어 빠지고,
-                다시 설치하면 새 기기로 셉니다.
-              </li>
-              <li>일별 추이에는 지금 남아 있는 기기와 회원만 나옵니다. 정리된 기기와 탈퇴한 회원은 지난 날짜에서도 빠집니다.</li>
-              <li>
-                정확한 다운로드 수는{' '}
-                <a href="https://play.google.com/console" target="_blank" rel="noreferrer">
-                  Google Play Console
-                </a>
-                과{' '}
-                <a href="https://appstoreconnect.apple.com" target="_blank" rel="noreferrer">
-                  App Store Connect
-                </a>
-                에서 확인하세요.
-              </li>
-            </ul>
           </section>
         </div>
       )}

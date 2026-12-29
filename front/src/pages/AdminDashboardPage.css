@@ -170,7 +170,7 @@
   }
 }
 
-/* ── 유지보수(장소 경계 채우기·푸시 테스트) ──
+/* ── 유지보수(장소 경계 채우기) ──
    대기 카드와 구분되게 위에 여백·구분선을 두고, 카드는 같은 hairline 테두리를 쓴다. */
 .dashboard-maintenance {
   margin-top: 40px;
@@ -264,34 +264,6 @@
   line-height: 1.43;
 }
 
-.maintenance-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--ab-muted);
-}
-
-.maintenance-field textarea {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--ab-hairline);
-  border-radius: var(--ab-radius-sm);
-  background: var(--ab-canvas);
-  color: var(--ab-ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12px;
-  line-height: 1.5;
-  resize: vertical;
-  box-sizing: border-box;
-  word-break: break-all;
-}
-
-.maintenance-field textarea:focus {
-  outline: none;
-  border-color: var(--ab-ink);
-}
-
 .maintenance-actions {
   display: flex;
   justify-content: flex-end;
@@ -340,10 +312,5 @@
 
   .maintenance-card {
     padding: 20px;
-  }
-
-  /* 16px 미만이면 iOS 사파리가 포커스 때 화면을 확대한다. */
-  .maintenance-field textarea {
-    font-size: 16px;
   }
 }

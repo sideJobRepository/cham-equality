@@ -6,7 +6,6 @@ import RequireAdmin from '@/components/RequireAdmin'
 import { ADMIN_HOME_PATH } from '@/lib/adminRedirect'
 import AdminLoginPage from '@/pages/AdminLoginPage'
 import AdminDashboardPage from '@/pages/AdminDashboardPage'
-import AdminReportsPage from '@/pages/AdminReportsPage'
 import AdminAppReportsPage from '@/pages/AdminAppReportsPage'
 import AdminFeedbacksPage from '@/pages/AdminFeedbacksPage'
 import AdminMembersPage from '@/pages/AdminMembersPage'
@@ -25,7 +24,6 @@ createRoot(document.getElementById('root')!).render(
         {/* 로그인 검사·사이드바·토스트는 RequireAdmin이 한 번에 맡는다. */}
         <Route element={<RequireAdmin />}>
           <Route path={ADMIN_HOME_PATH} element={<AdminDashboardPage />} />
-          <Route path="/admin/reports" element={<AdminReportsPage />} />
           <Route path="/admin/app-reports" element={<AdminAppReportsPage />} />
           <Route path="/admin/feedbacks" element={<AdminFeedbacksPage />} />
           <Route path="/admin/members" element={<AdminMembersPage />} />

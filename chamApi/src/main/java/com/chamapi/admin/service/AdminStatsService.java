@@ -55,6 +55,11 @@ public class AdminStatsService {
                 daily);
     }
 
+    /** 화면과 같은 숫자를 엑셀(xlsx)로. */
+    public byte[] getUserStatsExcel(int days) {
+        return UserStatsExcelWriter.write(getUserStats(days));
+    }
+
     private static Map<LocalDate, Long> countByDate(List<LocalDateTime> dates) {
         return dates.stream()
                 .map(LocalDateTime::toLocalDate)

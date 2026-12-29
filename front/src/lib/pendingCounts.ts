@@ -1,19 +1,16 @@
 import {
   fetchAppReports,
   fetchFeedbacks,
-  fetchReports,
   type AdminAppReportFilter,
-  type AdminReportFilter,
   type AppFeedbackStatus,
 } from '@/api/adminApi'
 import { buildFilteredListPath } from '@/hooks/useListQuery'
 
 // "처리를 기다리는 건"을 뜻하는 필터 값. 목록 화면의 기본 필터와 대시보드·사이드바 배지가 같은 값을 쓰도록 한곳에 둔다.
-export const REPORT_PENDING_FILTER: AdminReportFilter = 'PENDING'
 export const APP_REPORT_PENDING_FILTER: AdminAppReportFilter = 'PENDING'
 export const FEEDBACK_NEW_FILTER: AppFeedbackStatus = 'RECEIVED'
 
-export type PendingCountKey = 'webReports' | 'appReports' | 'feedbacks'
+export type PendingCountKey = 'appReports' | 'feedbacks'
 
 export type PendingCountSource = {
   key: PendingCountKey
@@ -27,13 +24,6 @@ export type PendingCountSource = {
 }
 
 export const PENDING_COUNT_SOURCES: readonly PendingCountSource[] = [
-  {
-    key: 'webReports',
-    label: '웹 제보 대기',
-    description: '승인·반려를 기다리는 웹 제보',
-    listPath: buildFilteredListPath('/admin/reports', REPORT_PENDING_FILTER),
-    fetchTotal: async () => (await fetchReports(REPORT_PENDING_FILTER, 0, 1)).totalElements,
-  },
   {
     key: 'appReports',
     label: '앱 제보 대기',

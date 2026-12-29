@@ -3,7 +3,7 @@ import { useAdminRequest } from '@/hooks/useAdminRequest'
 import { useFeedback } from '@/hooks/useFeedback'
 import type { PageResponse } from '@/types/shelter'
 
-/** 연속 검토 대상 행. 웹 제보·앱 제보 목록 행이 둘 다 이 모양을 만족한다. */
+/** 연속 검토 대상 행. 앱 제보 목록 행이 이 모양을 만족한다. */
 type ReviewItem = {
   id: number
   requestStatus: string

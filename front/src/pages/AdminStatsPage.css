@@ -1,4 +1,10 @@
 /* AdminStatsPage — 헤더·기간 버튼은 AdminReportsPage.css를 함께 쓴다. 그래프는 한 계열이라 ink 한 색만 쓴다. */
+.stats-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
 .stats-refresh {
   flex-shrink: 0;
   padding: 10px 16px;
@@ -235,32 +241,6 @@
 .stats-breakdown-count {
   text-align: right;
   font-variant-numeric: tabular-nums;
-}
-
-.stats-notes {
-  padding: 20px 24px;
-  background: var(--ab-surface-soft);
-  border-radius: var(--ab-radius-md);
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--ab-body);
-}
-
-.stats-notes h2 {
-  margin: 0 0 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ab-ink);
-}
-
-.stats-notes ul {
-  margin: 0;
-  padding-left: 18px;
-}
-
-.stats-notes a {
-  color: var(--ab-ink);
-  text-decoration: underline;
 }
 
 @media (max-width: 640px) {

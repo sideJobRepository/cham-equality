@@ -15,14 +15,14 @@ type Settled = {
   failed: boolean
 }
 
-const EMPTY_COUNTS: PendingCounts = { webReports: null, appReports: null, feedbacks: null }
+const EMPTY_COUNTS: PendingCounts = { appReports: null, feedbacks: null }
 
 type Props = {
   children: ReactNode
 }
 
 /**
- * 대기 건수(웹 제보·앱 제보 대기, 새 피드백)를 관리자 화면 전체에서 한 번만 불러와 나눠 쓴다.
+ * 대기 건수(앱 제보 대기, 새 피드백)를 관리자 화면 전체에서 한 번만 불러와 나눠 쓴다.
  *
  * - 처음 들어올 때, 메뉴를 옮길 때(pathname 변경), refreshCounts()를 부를 때 다시 불러온다.
  *   같은 화면 안의 필터·페이지 이동(쿼리 변경)으로는 다시 부르지 않는다.

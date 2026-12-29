@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { fillPlaceBoundaries, sendTestPush } from '@/api/adminApi'
+import { fillPlaceBoundaries } from '@/api/adminApi'
 import { useAdminRequest } from '@/hooks/useAdminRequest'
 import { useFeedback } from '@/hooks/useFeedback'
 
@@ -31,8 +31,8 @@ const INITIAL_FILL: FillProgress = {
 }
 
 /**
- * 대시보드 하단 유지보수 카드: 장소 경계 채우기 + 푸시 테스트 발송.
- * 둘 다 운영 DB·실기기에 바로 영향이 있어 자주 쓰는 기능은 아니므로 대시보드 맨 아래에 작게 둔다.
+ * 대시보드 하단 유지보수 카드: 장소 경계 채우기.
+ * 운영 DB에 바로 영향이 있어 자주 쓰는 기능은 아니므로 대시보드 맨 아래에 작게 둔다.
  */
 export default function AdminMaintenanceSection() {
   return (
@@ -40,7 +40,6 @@ export default function AdminMaintenanceSection() {
       <h2 id="dashboard-maintenance-title" className="dashboard-section-title">유지보수</h2>
       <div className="maintenance-cards">
         <BoundaryFillCard />
-        <PushTestCard />
       </div>
     </section>
   )
@@ -181,74 +180,6 @@ function BoundaryFillCard() {
             {progress.phase === 'idle' ? '경계 채우기' : '다시 실행'}
           </button>
         )}
-      </div>
-    </div>
-  )
-}
-
-/** 최신 재난문자 1건을 입력한 FCM 토큰 하나에만 보낸다. 실기기 수신 확인용. */
-function PushTestCard() {
-  const { run } = useAdminRequest()
-  const { toast, confirm } = useFeedback()
-  const [token, setToken] = useState('')
-  const [sending, setSending] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const mountedRef = useRef(true)
-
-  useEffect(() => {
-    mountedRef.current = true
-    return () => {
-      mountedRef.current = false
-    }
-  }, [])
-
-  const trimmedToken = token.trim()
-  const canSend = trimmedToken.length > 0 && !sending
-
-  const handleSend = async () => {
-    if (!canSend) return
-    const confirmed = await confirm({
-      title: '푸시 테스트 발송',
-      description:
-        '가장 최근 재난문자 1건을 이 토큰의 기기로 실제 발송합니다. 토큰이 유효하지 않으면 서버에서 그 토큰을 삭제합니다.',
-      confirmLabel: '보내기',
-    })
-    if (!confirmed || !mountedRef.current) return
-    setSending(true)
-    setError(null)
-    const result = await run(sendTestPush(trimmedToken), '발송에 실패했습니다')
-    if (!mountedRef.current) return
-    setSending(false)
-    if (result.ok) toast('테스트 푸시를 보냈습니다. 기기에서 수신을 확인하세요.')
-    else if (result.message) setError(result.message)
-  }
-
-  return (
-    <div className="maintenance-card">
-      <div className="maintenance-card-head">
-        <h3>푸시 테스트 발송</h3>
-        <p>앱이 등록한 FCM 토큰을 넣으면 가장 최근 재난문자를 그 기기에만 보냅니다(기기 언어로 번역된 문구).</p>
-      </div>
-
-      <label className="maintenance-field">
-        <span>푸시 토큰</span>
-        <textarea
-          value={token}
-          onChange={(changeEvent) => {
-            setToken(changeEvent.target.value)
-            setError(null)
-          }}
-          placeholder="FCM 토큰 붙여넣기"
-          rows={3}
-          spellCheck={false}
-        />
-      </label>
-      {error && <p className="maintenance-error" role="alert">{error}</p>}
-
-      <div className="maintenance-actions">
-        <button type="button" className="maintenance-button primary" onClick={handleSend} disabled={!canSend}>
-          {sending ? '보내는 중…' : '보내기'}
-        </button>
       </div>
     </div>
   )

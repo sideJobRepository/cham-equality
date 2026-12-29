@@ -20,7 +20,6 @@ const MAX_BADGE_COUNT = 99
 
 const MENU: MenuItem[] = [
   { to: ADMIN_HOME_PATH, label: '대시보드', end: true },
-  { to: '/admin/reports', label: '웹 제보 검토', countKey: 'webReports' },
   { to: '/admin/app-reports', label: '앱 제보 검토', countKey: 'appReports' },
   { to: '/admin/feedbacks', label: '앱 피드백', countKey: 'feedbacks' },
   { to: '/admin/members', label: '회원' },
@@ -67,7 +66,7 @@ export default function AdminLayout({ children }: Props) {
                 {/* 0건이거나 아직 모르면(불러오는 중·실패) 배지를 숨긴다. */}
                 {pendingCount !== null && pendingCount > 0 && (
                   <span className="admin-sidebar-badge" title={`처리 대기 ${pendingCount}건`}>
-                    {/* 화면 읽기 프로그램엔 "웹 제보 검토 처리 대기 3건"처럼 읽히게 숨은 글자를 붙인다. */}
+                    {/* 화면 읽기 프로그램엔 "앱 제보 검토 처리 대기 3건"처럼 읽히게 숨은 글자를 붙인다. */}
                     <span className="admin-visually-hidden">처리 대기 </span>
                     {pendingCount > MAX_BADGE_COUNT ? `${MAX_BADGE_COUNT}+` : pendingCount}
                     <span className="admin-visually-hidden">건</span>
